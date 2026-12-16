@@ -1,5 +1,6 @@
 const express = require('express');
 const pool = require('./db');
+const msg = require('./messages');
 
 const app = express();
 app.use(express.json());
@@ -16,8 +17,12 @@ app.get('/api/health', async (req, res) => {
 
 app.use('/api/services', require('./routes/services'));
 app.use('/api/availability', require('./routes/availability'));
+app.use('/api/bookings', require('./routes/bookings'));
 
 app.use((err, req, res, next) => {
+  if (err.type === 'entity.parse.failed') { // kaputtes JSON in der Anfrage
+    return res.status(400).json({ code: 'M-02', message: msg.M02 });
+  }
   console.error(err);
   res.status(500).json({ message: 'Interner Fehler.' });
 });
