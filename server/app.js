@@ -1,9 +1,7 @@
 const express = require('express');
-const { Pool } = require('pg');
+const pool = require('./db');
 
 const app = express();
-const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-
 app.use(express.json());
 app.use(express.static('public'));
 
@@ -16,4 +14,17 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
-app.listen(3000, () => console.log('Server läuft auf http://localhost:3000'));
+app.use('/api/services', require('./routes/services'));
+app.use('/api/availability', require('./routes/availability'));
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ message: 'Interner Fehler.' });
+});
+
+// Nur starten, wenn direkt aufgerufen (die Tests importieren die App ohne Start)
+if (require.main === module) {
+  app.listen(3000, () => console.log('Server läuft auf http://localhost:3000'));
+}
+
+module.exports = app;
