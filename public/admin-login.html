@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Monicas Nagelstudio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="admin-login.js" defer></script>
+</head>
+<body class="admin-body">
+
+  <main class="admin-login-page">
+    <section class="admin-login-card">
+      <a href="index.html" class="logo admin-logo">
+        <span class="logo-icon">M</span>
+        <span>Monicas <small>NAGELSTUDIO</small></span>
+      </a>
+
+      <p class="eyebrow">VERWALTUNG</p>
+      <h1>Administrator Login</h1>
+      <p class="admin-intro">Melden Sie sich an, um das Studio zu verwalten.</p>
+
+      <form id="adminLoginForm">
+        <label for="email">E-Mail-Adresse</label>
+        <input id="email" type="email" required autocomplete="username">
+
+        <label for="password">Passwort</label>
+        <input id="password" type="password" required autocomplete="current-password">
+
+        <button type="submit" class="button button-primary">Anmelden</button>
+        <p id="loginMessage" class="form-message" role="alert"></p>
+      </form>
+
+      <a href="index.html" class="admin-back-link">Zurück zur Startseite</a>
+    </section>
+  </main>
+
+</body>
+</html>

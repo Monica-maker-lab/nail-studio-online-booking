@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrieren | Monicas Nagelstudio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">Monicas Nagelstudio</a>
+    <nav>
+      <a href="index.html">Startseite</a>
+      <a href="login.html">Anmelden</a>
+    </nav>
+  </header>
+
+  <main class="form-page">
+    <section class="form-card">
+      <h1>Konto erstellen</h1>
+      <p>Registrieren Sie sich, um Ihre Termine bequem zu verwalten.</p>
+
+      <form id="registerForm">
+        <label for="firstName">Vorname</label>
+        <input type="text" id="firstName" name="firstName"
+               maxlength="50" required>
+
+        <label for="lastName">Nachname</label>
+        <input type="text" id="lastName" name="lastName"
+               maxlength="50" required>
+
+        <label for="email">E-Mail-Adresse</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Telefonnummer</label>
+        <input type="tel" id="phone" name="phone"
+               minlength="6" maxlength="20" required>
+
+        <label for="password">Passwort</label>
+        <input type="password" id="password" name="password"
+               minlength="8" required>
+
+        <button type="submit" class="btn-primary">
+          Konto erstellen
+        </button>
+      </form>
+
+      <p id="registerMessage" role="status"></p>
+
+      <p>
+        Bereits registriert?
+        <a href="login.html">Hier anmelden</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="registrieren.js"></script>
+</body>
+</html>

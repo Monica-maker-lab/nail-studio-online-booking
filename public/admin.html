@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verwaltung | Monicas Nagelstudio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+
+  <header class="header">
+    <nav class="navigation container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">M</span>
+        <span>Monicas <small>NAGELSTUDIO</small></span>
+      </a>
+
+      <button id="adminLogout" class="button button-outline">
+        Abmelden
+      </button>
+    </nav>
+  </header>
+
+  <main class="admin-dashboard container">
+    <div class="admin-heading">
+      <p class="eyebrow">VERWALTUNG</p>
+      <h1>Terminverwaltung</h1>
+      <p>Hier können Sie alle Buchungen Ihres Nagelstudios verwalten.</p>
+    </div>
+
+    <section class="admin-stats">
+      <article class="admin-stat">
+        <span>Alle Termine</span>
+        <strong id="totalCount">0</strong>
+      </article>
+      <article class="admin-stat">
+        <span>Gebucht</span>
+        <strong id="bookedCount">0</strong>
+      </article>
+      <article class="admin-stat">
+        <span>Abgeschlossen</span>
+        <strong id="paidCount">0</strong>
+      </article>
+      <article class="admin-stat">
+        <span>Storniert</span>
+        <strong id="cancelledCount">0</strong>
+      </article>
+    </section>
+
+    <section class="admin-bookings">
+      <div class="admin-list-heading">
+        <h2>Alle Termine</h2>
+
+        <select id="statusFilter" aria-label="Termine nach Status filtern">
+          <option value="alle">Alle Termine</option>
+          <option value="gebucht">Gebucht</option>
+          <option value="abgeschlossen_bezahlt">Abgeschlossen und bezahlt</option>
+          <option value="nicht_erschienen">Nicht erschienen</option>
+          <option value="storniert">Storniert</option>
+        </select>
+      </div>
+
+      <p id="adminMessage" role="status"></p>
+      <div id="bookingList" class="admin-booking-list"></div>
+    </section>
+    <section class="admin-bookings service-management">
+       <div class="admin-list-heading">
+          <h2>Meine Dienstleistungen</h2>
+       </div>
+
+  <form id="serviceForm" class="service-form">
+    <h3 id="serviceFormTitle">Neuen Service hinzufügen</h3>
+
+    <input type="hidden" id="serviceId">
+
+    <label for="serviceName">Name</label>
+    <input id="serviceName" type="text" required>
+
+    <label for="serviceDescription">Beschreibung</label>
+    <textarea id="serviceDescription"></textarea>
+
+    <label for="servicePrice">Preis (€)</label>
+    <input id="servicePrice" type="number" min="0" step="0.01" required>
+
+    <label for="serviceDuration">Dauer (Minuten)</label>
+    <input id="serviceDuration" type="number" min="15" step="15" required>
+
+    <button type="submit" class="button button-primary">
+      Service speichern
+    </button>
+
+    <button type="button" id="cancelServiceEdit" class="button button-outline">
+      Abbrechen
+    </button>
+
+    <p id="serviceMessage" role="status"></p>
+  </form>
+
+  <div id="serviceList" class="admin-booking-list"></div>
+ </section>
+
+
+<!-- ÖFFNUNGSZEITEN -->
+<section class="admin-bookings service-management">
+  <h2>Öffnungszeiten verwalten</h2>
+
+  <div id="hoursList" class="hours-list"></div>
+  <p id="hoursMessage" role="status"></p>
+</section>
+
+<!-- GESPERRTE ZEITRÄUME -->
+<section class="admin-bookings service-management">
+  <h2>Gesperrte Zeiträume</h2>
+
+  <form id="blockedForm" class="service-form">
+    <label for="blockedStart">Beginn</label>
+    <input id="blockedStart" type="datetime-local" required>
+
+    <label for="blockedEnd">Ende</label>
+    <input id="blockedEnd" type="datetime-local" required>
+
+    <label for="blockedReason">Grund</label>
+    <input id="blockedReason" type="text" placeholder="z. B. Urlaub">
+
+    <button class="button button-primary" type="submit">
+      Zeitraum sperren
+    </button>
+
+    <p id="blockedMessage" role="status"></p>
+  </form>
+
+  <div id="blockedList" class="admin-booking-list"></div>
+</section>
+
+<section class="admin-bookings service-management">
+  <h2>Kunden und Treueprogramm</h2>
+  <p>Übersicht über Kundenbesuche und Prämien.</p>
+  <div id="customerList" class="admin-booking-list"></div>
+  <p id="customerMessage" role="status"></p>
+</section>
+  </main>
+
+</body>
+</html>

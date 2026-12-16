@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "start": "node server/app.js",
-    "test": "jest"
+    "test": "node --test"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "express": "^4.19.2",
+    "express-session": "^1.19.0",
     "luxon": "^3.7.2",
     "pg": "^8.12.0"
   }

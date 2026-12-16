@@ -1018,3 +1018,403 @@ a {
   color: #795a43;
   line-height: 1.6;
 }
+
+
+.form-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.form-card h1 {
+  margin-bottom: 10px;
+  color: #8f4965;
+}
+
+.form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.form-card input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.form-card label {
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.form-card button {
+  margin-top: 15px;
+}
+
+.form-card a {
+  color: #a64f70;
+}
+
+
+/* ADMINISTRATION */
+
+.admin-body {
+  background: #faf6f2;
+  min-height: 100vh;
+}
+
+.admin-login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 42px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(80, 45, 50, 0.08);
+}
+
+.admin-logo {
+  display: inline-flex;
+  margin-bottom: 35px;
+}
+
+.admin-login-card h1,
+.admin-heading h1 {
+  font-family: 'Playfair Display', serif;
+  color: #50383e;
+}
+
+.admin-intro,
+.admin-heading > p:last-child {
+  color: #817477;
+  line-height: 1.6;
+}
+
+.admin-login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.admin-login-card label {
+  font-weight: 600;
+  color: #50383e;
+}
+
+.admin-login-card input,
+.admin-list-heading select {
+  padding: 13px 15px;
+  border: 1px solid #e8dadd;
+  border-radius: 9px;
+  font: inherit;
+  background: white;
+}
+
+.admin-login-card input:focus,
+.admin-list-heading select:focus {
+  outline: 2px solid #d9aeb9;
+}
+
+.button {
+  padding: 12px 20px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.button-primary {
+  background: #b9788b;
+  color: white;
+}
+
+.button-primary:hover {
+  background: #a76579;
+}
+
+.button-outline {
+  background: white;
+  color: #986276;
+  border-color: #d9b8c2;
+}
+
+.button-outline:hover {
+  background: #f8edf0;
+}
+
+.admin-login-card .button {
+  margin-top: 12px;
+}
+
+.admin-back-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: #986276;
+  text-decoration: none;
+}
+
+.form-message {
+  color: #a34455;
+  font-size: 14px;
+}
+
+.admin-dashboard {
+  padding-top: 55px;
+  padding-bottom: 70px;
+}
+
+.admin-heading {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: #b9788b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 38px;
+}
+
+.admin-stat {
+  background: white;
+  padding: 24px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(80, 45, 50, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-stat span {
+  color: #817477;
+  font-size: 14px;
+}
+
+.admin-stat strong {
+  color: #986276;
+  font-size: 30px;
+}
+
+.admin-bookings {
+  background: white;
+  border-radius: 18px;
+  padding: 28px;
+}
+
+.admin-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.admin-list-heading h2 {
+  font-family: 'Playfair Display', serif;
+  color: #50383e;
+}
+
+.admin-booking-list {
+  display: grid;
+  gap: 16px;
+}
+
+.admin-booking-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 22px;
+  border: 1px solid #eee3e5;
+  border-radius: 13px;
+}
+
+.admin-booking-details h3 {
+  color: #50383e;
+  margin-bottom: 10px;
+}
+
+.admin-booking-details p {
+  color: #817477;
+  font-size: 14px;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #f2eeee;
+  color: #65565a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.status-gebucht {
+  background: #fff0d9;
+  color: #94651d;
+}
+
+.status-storniert {
+  background: #f4e7e9;
+  color: #995466;
+}
+
+.status-abgeschlossen_bezahlt {
+  background: #e6f2e8;
+  color: #42764d;
+}
+
+.status-nicht_erschienen {
+  background: #eeeeee;
+  color: #666666;
+}
+
+@media (max-width: 760px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-booking-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-booking-actions {
+    justify-content: flex-start;
+  }
+
+  .admin-list-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-login-card {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 420px) {
+  .admin-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .admin-stat {
+    padding: 16px;
+  }
+
+  .admin-stat strong {
+    font-size: 24px;
+  }
+
+  .admin-bookings {
+    padding: 18px;
+  }
+}
+
+.service-management {
+  margin-top: 35px;
+}
+
+.service-form {
+  display: grid;
+  gap: 12px;
+  max-width: 550px;
+  margin-bottom: 30px;
+}
+
+.service-form input,
+.service-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e8dadd;
+  border-radius: 9px;
+  font: inherit;
+}
+
+.service-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.service-form h3 {
+  color: #50383e;
+}
+
+.hours-list {
+  display: grid;
+  gap: 12px;
+}
+
+.hours-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 1fr 130px auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #eee3e5;
+  border-radius: 10px;
+}
+
+.hours-row input[type="time"] {
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #e8dadd;
+  border-radius: 8px;
+}
+
+.hours-row label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  .hours-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hours-row strong {
+    grid-column: 1 / -1;
+  }
+}
