@@ -1,93 +1,215 @@
-# nagelstudio-praktikum3
+﻿# Monicas Nagelstudio – Online-Terminbuchung
 
+## 1. Projektbeschreibung
 
+Dieses Projekt ist eine Webanwendung zur Online-Terminbuchung für Monicas Nagelstudio. Kunden können Dienstleistungen ansehen, freie Termine auswählen und online buchen.
 
-## Getting started
+Die Nageldesignerin kann Termine und Kundendaten verwalten und Dienstleistungen, Arbeitszeiten sowie gesperrte Zeiträume bearbeiten.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Das Projekt wurde im Rahmen des Moduls Webengineering an der Hochschule Niederrhein entwickelt.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## 2. Funktionen
 
-## Add your files
+### Kundenbereich
+- Dienstleistungen mit Preis und Dauer anzeigen.
+- Verfügbare Termine auswählen.
+- Termine ohne Kundenkonto buchen.
+- Buchungen mit einem Buchungscode bestätigen.
+- Termine innerhalb der erlaubten Frist stornieren.
+- Kundenkonto registrieren und anmelden.
+- Eigene Termine und deren Status einsehen.
+- Besuchszähler und Belohnungen des Treueprogramms einsehen.
+- Verfügbare Belohnungen bei einer Buchung einlösen.
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### Administrationsbereich
+- Geschützte Anmeldung.
+- Termine und Buchungsstatus verwalten.
+- Termine stornieren.
+- Dienstleistungen erstellen, bearbeiten und deaktivieren.
+- Arbeitszeiten pro Wochentag verwalten.
+- Gesperrte Zeiträume hinzufügen und entfernen.
+- Kunden und deren Besuchszähler anzeigen.
+- Verfügbare und eingelöste Belohnungen einsehen.
 
+### Treueprogramm
+- Bei jedem fünften, fünfzehnten, fünfundzwanzigsten usw. bezahlten Besuch: 10 % Rabatt.
+- Bei jedem zehnten, zwanzigsten, dreißigsten usw. bezahlten Besuch: eine kostenlose Dienstleistung bis zu 40 €.
+- Kostenlose Dienstleistungen zählen nicht als bezahlter Besuch.
+- Stornierte und nicht wahrgenommene Termine werden nicht gezählt.
+
+## 3. Verwendete Technologien
+
+| Technologie | Verwendung |
+|---|---|
+| HTML | Struktur der Webseiten |
+| CSS | Gestaltung und responsive Darstellung |
+| JavaScript | Interaktionen im Browser |
+| Node.js | Serverseitige Ausführung |
+| Express | HTTP-Server und API-Routen |
+| PostgreSQL | Relationale Datenbank |
+| pg | Verbindung zwischen Node.js und PostgreSQL |
+| Luxon | Verarbeitung von Datum und Uhrzeit |
+| bcryptjs | Passwort-Hashing |
+| express-session | Verwaltung von Sitzungen |
+| node:test | Automatisierte Tests |
+
+## 4. Projektstruktur
+
+```text
+nagelstudio-praktikum3/
+│
+├── db/
+│   ├── 01_schema.sql
+│   └── 02_seed.sql
+│
+├── public/
+│   ├── index.html
+│   ├── termin.html
+│   ├── buchen.html
+│   ├── bestaetigung.html
+│   ├── stornieren.html
+│   ├── registrieren.html
+│   ├── login.html
+│   ├── meine-termine.html
+│   ├── admin-login.html
+│   ├── admin.html
+│   ├── style.css
+│   └── JavaScript-Dateien
+│
+├── server/
+│   ├── app.js
+│   ├── db.js
+│   ├── config.js
+│   ├── messages.js
+│   ├── logic/
+│   │   ├── bookingCode.js
+│   │   ├── rewards.js
+│   │   ├── slots.js
+│   │   └── validation.js
+│   └── routes/
+│
+├── tests/
+├── start.ps1
+├── package.json
+├── package-lock.json
+├── PFLICHTENHEFT.md
+├── KI-NUTZUNG.md
+├── TESTPROTOKOLL.md
+└── README.md
 ```
-cd existing_repo
-git remote add origin https://git.ide3.de/motel001/nagelstudio-praktikum3.git
-git branch -M main
-git push -uf origin main
+
+## 5. Voraussetzungen
+
+Für die lokale Installation werden benötigt:
+
+- Node.js und npm
+- PostgreSQL
+- Git
+
+## 6. Installation und Konfiguration
+
+### Schritt 1: Repository herunterladen
+
+```bash
+git clone https://git.ide3.de/motel001/nagelstudio-praktikum3.git
+cd nagelstudio-praktikum3
 ```
 
-## Integrate with your tools
+### Schritt 2: Abhängigkeiten installieren
 
-* [Set up project integrations](https://git.ide3.de/motel001/nagelstudio-praktikum3/-/settings/integrations)
+```bash
+npm install
+```
 
-## Collaborate with your team
+### Schritt 3: PostgreSQL-Datenbank erstellen
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+Eine PostgreSQL-Datenbank mit dem Namen `nagelstudio` und einen passenden Datenbankbenutzer anlegen.
 
-## Test and Deploy
+Beispiel für die SQL-Befehle in PostgreSQL:
 
-Use the built-in continuous integration in GitLab.
+```sql
+CREATE USER nagel WITH PASSWORD 'EIN_EIGENES_PASSWORT';
+CREATE DATABASE nagelstudio OWNER nagel;
+```
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+### Schritt 4: Datenbankstruktur und Anfangsdaten einrichten
 
-***
+Die SQL-Dateien müssen in dieser Reihenfolge ausgeführt werden:
 
-# Editing this README
+```bash
+psql -U nagel -d nagelstudio -f db/01_schema.sql
+psql -U nagel -d nagelstudio -f db/02_seed.sql
+```
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+`01_schema.sql` erstellt die Tabellen. `02_seed.sql` fügt die anfänglichen Dienstleistungen und Arbeitszeiten ein.
 
-## Suggestions for a good README
+Diese Schritte sind nur bei einer neuen, noch nicht eingerichteten Datenbank erforderlich.
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### Schritt 5: Datenbankverbindung konfigurieren
 
-## Name
-Choose a self-explaining name for your project.
+Die Anwendung verwendet die Umgebungsvariable `DATABASE_URL`.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Beispiel in PowerShell:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+```powershell
+$env:DATABASE_URL = "postgres://nagel:EIN_EIGENES_PASSWORT@localhost:5432/nagelstudio"
+```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Für die lokale Konfiguration können zusätzlich die Variablen `STUDIO_ADRESSE` und `STUDIO_TELEFON` gesetzt werden.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Die lokale Datei `local.ps1` enthält persönliche Konfigurationen und darf nicht in das Git-Repository hochgeladen werden.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## 7. Anwendung starten
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Windows-Entwicklungsumgebung
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+Wenn PostgreSQL und Node.js entsprechend der lokalen Projektkonfiguration installiert sind:
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+```powershell
+.\start.ps1
+```
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Alternativ kann der Server nach dem Setzen der Umgebungsvariablen gestartet werden:
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+```bash
+npm start
+```
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Die Anwendung ist anschließend lokal erreichbar unter:
 
-## License
-For open source projects, say how it is licensed.
+http://localhost:3000
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Der Server verwendet Port 3000.
+
+## 8. Automatisierte Tests
+
+Die Tests werden mit dem integrierten Node.js-Test-Runner ausgeführt:
+
+```bash
+npm test
+```
+
+Die Tests überprüfen unter anderem:
+
+- Berechnung der Belohnungen bei verschiedenen Besuchszahlen.
+- Validierung der Buchungsdaten.
+- Prüfung der Datenschutzbestätigung.
+- Berechnung verfügbarer Termine.
+- Verhinderung von Terminüberschneidungen.
+- Berücksichtigung gesperrter Zeiträume.
+
+Zum Zeitpunkt der Dokumentation waren 11 automatisierte Tests erfolgreich.
+
+Die einzelnen Testfälle und Ergebnisse werden im `TESTPROTOKOLL.md` dokumentiert.
+
+## 9. Projektdokumentation
+
+Weitere Informationen befinden sich in folgenden Dateien:
+
+- `PFLICHTENHEFT.md`: Technisches Umsetzungskonzept, Testkonzept und Abnahmekriterien.
+- `KI-NUTZUNG.md`: Dokumentation der verwendeten KI-Werkzeuge und deren Überprüfung.
+- `TESTPROTOKOLL.md`: Durchgeführte Tests und Testergebnisse.
+
+## 10. Projektstatus
+
+Die Webanwendung wurde im Rahmen des Praktikums 3 implementiert und getestet. Sie dient als studentisches Projekt zur Demonstration einer Online-Terminbuchung mit Kunden- und Administrationsbereich.
