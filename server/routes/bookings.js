@@ -31,12 +31,10 @@ router.post('/', async (req, res, next) => {
     const service = sv.rows[0];
 
     // FA-07 / FA-10: Verfügbarkeit beim Absenden erneut prüfen
-    const [wh, bk, bl] = await Promise.all([
-      client.query('SELECT weekday, start_time, end_time, closed FROM working_hours'),
-      client.query("SELECT start_ts, end_ts FROM booking " +
-                   "WHERE status IN ('gebucht', 'abgeschlossen_bezahlt') AND end_ts > now()"),
-      client.query('SELECT start_ts, end_ts FROM blocked_period WHERE end_ts > now()')
-    ]);
+    const wh = await client.query('SELECT weekday, start_time, end_time, closed FROM working_hours');
+    const bk = await client.query("SELECT start_ts, end_ts FROM booking " +
+                   "WHERE status IN ('gebucht', 'abgeschlossen_bezahlt') AND end_ts > now()");
+    const bl = await client.query('SELECT start_ts, end_ts FROM blocked_period WHERE end_ts > now()');
     const days = computeSlots({
       now: new Date(),
       durationMin: service.duration_min,
