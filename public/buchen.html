@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termin buchen | Monicas Nagelstudio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="buchen.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <nav class="navigation container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">M</span>
+        <span>Monicas <small>NAGELSTUDIO</small></span>
+      </a>
+      <a href="termin.html" class="text-link">← Zurück</a>
+    </nav>
+  </header>
+
+  <main class="booking-page">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">ONLINE-TERMINBUCHUNG</span>
+        <h2>Ihre <span>Kontaktdaten</span></h2>
+        <p>Bitte geben Sie Ihre Daten ein, um Ihren Termin zu buchen.</p>
+      </div>
+
+      <div class="booking-layout">
+        <form id="bookingForm" class="booking-form">
+          <h3>Persönliche Angaben</h3>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="firstName">Vorname *</label>
+              <input id="firstName" name="firstName" type="text"
+                     autocomplete="given-name" maxlength="50" required>
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Nachname *</label>
+              <input id="lastName" name="lastName" type="text"
+                     autocomplete="family-name" maxlength="50" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-Mail-Adresse *</label>
+              <input id="email" name="email" type="email"
+                     autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Telefonnummer *</label>
+              <input id="phone" name="phone" type="tel"
+                     autocomplete="tel" maxlength="20" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="note">Zusätzliche Nachricht (optional)</label>
+            <textarea id="note" name="note" rows="4" maxlength="300"
+                      placeholder="Ihre Nachricht ..."></textarea>
+            <small>Maximal 300 Zeichen.</small>
+          </div>
+
+          <label class="privacy-row">
+            <input id="privacyAccepted" name="privacyAccepted"
+                   type="checkbox" required>
+            <span>
+              Ich habe die Datenschutzhinweise gelesen und stimme der
+              Verarbeitung meiner Daten zur Terminbuchung zu.
+            </span>
+          </label>
+
+          <p id="formError" class="form-error" role="alert" hidden></p>
+
+          <button id="submitButton" class="primary-button" type="submit">
+            Verbindlich buchen →
+          </button>
+
+          <p class="required-hint">* Pflichtfelder</p>
+        </form>
+
+        <aside class="booking-summary">
+          <h3>Ihr Termin</h3>
+          <div id="bookingDetails">
+            Termindaten werden geladen ...
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="copyright">
+      © 2026 Monicas Nagelstudio. Alle Rechte vorbehalten.
+    </div>
+  </footer>
+</body>
+</html>

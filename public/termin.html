@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Termin auswählen | Monicas Nagelstudio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="termin.js" defer></script>
+</head>
+
+<body>
+
+  <header class="header">
+    <nav class="navigation container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">M</span>
+        <span>Monicas <small>NAGELSTUDIO</small></span>
+      </a>
+
+      <a href="index.html" class="text-link">← Zurück zur Startseite</a>
+    </nav>
+  </header>
+
+  <main class="appointment-page">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="eyebrow">ONLINE-TERMINBUCHUNG</span>
+        <h2>Wählen Sie Ihren <span>Wunschtermin</span></h2>
+        <p>Wählen Sie zuerst einen verfügbaren Tag und anschließend eine Uhrzeit.</p>
+      </div>
+
+      <div class="appointment-service" id="serviceInfo">
+        Ihre ausgewählte Behandlung wird geladen ...
+      </div>
+
+      <section class="calendar-section">
+        <h3>1. Verfügbaren Tag auswählen</h3>
+        <div id="daysContainer" class="days-grid">
+          <p>Verfügbare Tage werden geladen ...</p>
+        </div>
+      </section>
+
+      <section class="calendar-section">
+        <h3>2. Uhrzeit auswählen</h3>
+        <div id="timesContainer" class="times-grid">
+          <p>Bitte wählen Sie zuerst einen Tag.</p>
+        </div>
+      </section>
+
+      <div id="selectionSummary" class="selection-summary" hidden>
+        <p>Ihr ausgewählter Termin:</p>
+        <strong id="selectedAppointment"></strong>
+        <button id="continueButton" class="primary-button" type="button">
+          Weiter zur Buchung →
+        </button>
+      </div>
+
+      <p id="calendarMessage" class="error-message" hidden></p>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="copyright">
+      © 2026 Monicas Nagelstudio. Alle Rechte vorbehalten.
+    </div>
+  </footer>
+
+</body>
+</html>

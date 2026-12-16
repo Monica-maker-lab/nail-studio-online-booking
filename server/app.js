@@ -29,7 +29,9 @@ app.use((err, req, res, next) => {
 
 // Nur starten, wenn direkt aufgerufen (die Tests importieren die App ohne Start)
 if (require.main === module) {
-  app.listen(3000, () => console.log('Server läuft auf http://localhost:3000'));
+  app.listen(3000, '0.0.0.0', () => {
+  console.log('Server läuft auf Port 3000');
+});
 }
 
 module.exports = app;

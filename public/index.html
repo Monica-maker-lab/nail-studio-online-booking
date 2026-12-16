@@ -1,11 +1,167 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <title>Nagelstudio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Monicas Nagelstudio | Schönheit beginnt bei den Details</title>
+  <meta name="description" content="Entdecken Sie unsere Nagelpflege und buchen Sie Ihren persönlichen Termin online.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
+
 <body>
-  <h1>Nagelstudio Terminbuchung</h1>
-  <p>Server läuft.</p>
+
+  <header class="header">
+    <nav class="navigation container">
+
+      <a href="index.html" class="logo">
+        <span class="logo-icon">M</span>
+        <span>Monicas <small>NAGELSTUDIO</small></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen">
+        ☰
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#start">Startseite</a>
+        <a href="#leistungen">Leistungen</a>
+        <a href="#studio">Über uns</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="stornieren.html">Termin stornieren</a>
+        <a href="#leistungen" class="nav-button">Termin buchen</a>
+      </div>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" id="start">
+      <div class="hero-content container">
+
+        <div class="hero-text">
+          <span class="eyebrow">WILLKOMMEN BEI MONICAS NAGELSTUDIO</span>
+
+          <h1>Schönheit beginnt<br>bei den <span>Details.</span></h1>
+
+          <p>
+            Gönnen Sie sich eine kleine Auszeit und entdecken Sie
+            professionelle Nagelpflege in einer angenehmen Atmosphäre.
+          </p>
+
+          <a href="#leistungen" class="primary-button">
+            Termin buchen <span>→</span>
+          </a>
+
+          <div class="hero-note">
+            <span>♡</span> Ihre Schönheit. Unsere Leidenschaft.
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="image-placeholder">
+            <span>✿</span>
+            <p>Bild des Nagelstudios</p>
+            <small>Hier später ein eigenes Foto einsetzen</small>
+          </div>
+          <div class="image-decoration"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="services section container" id="leistungen">
+
+      <div class="section-heading">
+        <span class="eyebrow">UNSERE ANGEBOTE</span>
+        <h2>Unsere <span>Leistungen</span></h2>
+        <p>Finden Sie die passende Behandlung für Ihre Wünsche.</p>
+      </div>
+
+      <div id="servicesContainer" class="services-grid">
+        <p class="loading-message">Unsere Leistungen werden geladen ...</p>
+      </div>
+
+      <p id="servicesError" class="error-message" hidden></p>
+
+    </section>
+
+    <section class="about section" id="studio">
+      <div class="container about-content">
+
+        <div class="about-decoration">
+          <span>♡</span>
+          <p>Schönheit<br>mit Liebe zum Detail</p>
+        </div>
+
+        <div class="about-text">
+          <span class="eyebrow">ÜBER DAS STUDIO</span>
+          <h2>Ein Moment nur <span>für Sie.</span></h2>
+
+          <p>
+            Bei Monicas Nagelstudio stehen Ihre Wünsche und Ihr Wohlbefinden
+            im Mittelpunkt. Entdecken Sie unsere Behandlungen und buchen Sie
+            Ihren persönlichen Termin ganz bequem online.
+          </p>
+
+          <a href="#leistungen" class="text-link">
+            Unsere Leistungen entdecken →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="booking-banner container">
+      <div>
+        <span class="eyebrow">IHR NÄCHSTER TERMIN</span>
+        <h2>Bereit für eine kleine Auszeit?</h2>
+        <p>Wählen Sie Ihre Wunschbehandlung und buchen Sie online.</p>
+      </div>
+
+      <a href="#leistungen" class="light-button">Jetzt Termin buchen →</a>
+    </section>
+
+  </main>
+
+  <footer class="footer" id="kontakt">
+    <div class="container footer-content">
+
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <span class="logo-icon">M</span>
+          <span>Monicas <small>NAGELSTUDIO</small></span>
+        </a>
+        <p>Schönheit beginnt bei den Details.</p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Informationen</h3>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="stornieren.html">Termin stornieren</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>Kontakt</h3>
+        <p>Monicas Nagelstudio</p>
+        <p>Termine bequem online buchen</p>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 Monicas Nagelstudio. Alle Rechte vorbehalten.
+    </div>
+  </footer>
+
 </body>
 </html>

@@ -1,0 +1,1020 @@
+
+/* ==================================
+   1. FARBEN UND GRUNDEINSTELLUNGEN
+================================== */
+
+:root {
+  --rosa: #c98298;
+  --rosa-dunkel: #a85f78;
+  --rosa-hell: #f8e9ed;
+  --beige: #f5eee6;
+  --creme: #fcf9f6;
+  --weiss: #ffffff;
+  --text: #40363a;
+  --text-hell: #817579;
+
+  --schrift: "DM Sans", sans-serif;
+  --titel: "Playfair Display", serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--schrift);
+  color: var(--text);
+  background: var(--creme);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+/* ==================================
+   2. NAVIGATION
+================================== */
+
+.header {
+  background: rgba(255, 255, 255, 0.96);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 15px rgba(80, 50, 60, 0.05);
+}
+
+.navigation {
+  min-height: 82px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--titel);
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.logo-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: var(--rosa-hell);
+  color: var(--rosa-dunkel);
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+.logo small {
+  display: block;
+  font-family: var(--schrift);
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--text-hell);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nav-links a {
+  transition: color 0.25s ease;
+}
+
+.nav-links a:hover {
+  color: var(--rosa-dunkel);
+}
+
+.nav-button {
+  background: var(--rosa);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.nav-button:hover {
+  background: var(--rosa-dunkel);
+  color: white !important;
+  transform: translateY(-2px);
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+/* ==================================
+   3. HERO / STARTSEITE
+================================== */
+
+.hero {
+  background: linear-gradient(120deg, #f8e9ed, #f7eee7);
+  overflow: hidden;
+}
+
+.hero-content {
+  min-height: 570px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 55px;
+  padding-top: 55px;
+  padding-bottom: 55px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--rosa-dunkel);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-family: var(--titel);
+  font-size: clamp(42px, 5vw, 65px);
+  line-height: 1.12;
+  font-weight: 500;
+  margin-bottom: 22px;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.about-text h2 span {
+  color: var(--rosa-dunkel);
+  font-style: italic;
+}
+
+.hero-text > p {
+  max-width: 470px;
+  color: var(--text-hell);
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+.primary-button,
+.light-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 26px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.primary-button {
+  background: var(--rosa);
+  color: white;
+}
+
+.primary-button:hover {
+  background: var(--rosa-dunkel);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(168, 95, 120, 0.2);
+}
+
+.hero-note {
+  margin-top: 28px;
+  color: var(--text-hell);
+  font-size: 12px;
+}
+
+.hero-note span {
+  color: var(--rosa-dunkel);
+  font-size: 19px;
+  margin-right: 7px;
+}
+
+.hero-image {
+  position: relative;
+  min-height: 370px;
+  display: grid;
+  place-items: center;
+}
+
+.image-placeholder {
+  position: relative;
+  z-index: 2;
+  width: 85%;
+  height: 350px;
+  background: #e8d2d3;
+  border-radius: 48% 48% 15px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #966c77;
+  text-align: center;
+}
+
+.image-placeholder span {
+  font-size: 65px;
+}
+
+.image-placeholder p {
+  font-family: var(--titel);
+  font-size: 22px;
+}
+
+.image-placeholder small {
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.image-decoration {
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  border: 2px solid rgba(168, 95, 120, 0.3);
+  border-radius: 48% 48% 15px 15px;
+  transform: rotate(5deg);
+}
+
+/* ==================================
+   4. PRESTATIONS
+================================== */
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-heading h2,
+.about-text h2 {
+  font-family: var(--titel);
+  font-size: clamp(34px, 4vw, 45px);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.section-heading > p {
+  color: var(--text-hell);
+  font-size: 14px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.service-card {
+  background: var(--weiss);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #f0e5e5;
+  box-shadow: 0 8px 25px rgba(80, 50, 60, 0.04);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(80, 50, 60, 0.10);
+}
+
+.service-image {
+  height: 165px;
+  background: linear-gradient(135deg, #f4dfe5, #eee1d4);
+  display: grid;
+  place-items: center;
+  color: var(--rosa-dunkel);
+  font-size: 45px;
+}
+
+.service-content {
+  padding: 23px;
+}
+
+.service-content h3 {
+  font-family: var(--titel);
+  font-size: 21px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.service-content p {
+  min-height: 48px;
+  color: var(--text-hell);
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.service-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid #f1e9e9;
+  font-size: 12px;
+  color: var(--text-hell);
+}
+
+.service-price {
+  color: var(--rosa-dunkel);
+  font-size: 20px;
+  font-weight: 700;
+  margin: 18px 0;
+}
+
+.service-button {
+  display: block;
+  text-align: center;
+  background: var(--rosa-hell);
+  color: var(--rosa-dunkel);
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.service-button:hover {
+  background: var(--rosa);
+  color: white;
+}
+
+.loading-message,
+.error-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px;
+  color: var(--text-hell);
+}
+
+.error-message {
+  color: #a52e43;
+}
+
+/* ==================================
+   5. ÜBER DAS STUDIO
+================================== */
+
+.about {
+  background: var(--beige);
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 90px;
+}
+
+.about-decoration {
+  min-height: 300px;
+  background: linear-gradient(145deg, #eacbd3, #f7e9e4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  color: var(--rosa-dunkel);
+  text-align: center;
+}
+
+.about-decoration span {
+  font-size: 60px;
+}
+
+.about-decoration p {
+  font-family: var(--titel);
+  font-size: 27px;
+}
+
+.about-text > p {
+  color: var(--text-hell);
+  font-size: 14px;
+  margin: 20px 0;
+}
+
+.text-link {
+  display: inline-block;
+  color: var(--rosa-dunkel);
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* ==================================
+   6. BUCHUNGS-BANNER
+================================== */
+
+.booking-banner {
+  margin-top: 90px;
+  margin-bottom: 90px;
+  background: var(--rosa);
+  border-radius: 12px;
+  padding: 45px 55px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  color: white;
+}
+
+.booking-banner .eyebrow {
+  color: #fbe9ef;
+}
+
+.booking-banner h2 {
+  font-family: var(--titel);
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.booking-banner p {
+  font-size: 13px;
+  margin-top: 7px;
+  opacity: 0.9;
+}
+
+.light-button {
+  background: white;
+  color: var(--rosa-dunkel);
+  white-space: nowrap;
+}
+
+.light-button:hover {
+  background: var(--rosa-hell);
+  transform: translateY(-3px);
+}
+
+/* ==================================
+   7. FOOTER
+================================== */
+
+.footer {
+  background: #40363a;
+  color: white;
+  padding-top: 55px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 50px;
+  padding-bottom: 45px;
+}
+
+.footer .logo {
+  color: white;
+}
+
+.footer-brand > p {
+  color: #d6c9cc;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: #d6c9cc;
+}
+
+.footer-links h3 {
+  color: white;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.footer-links a:hover {
+  color: #f0b9cb;
+}
+
+.copyright {
+  border-top: 1px solid #5b5054;
+  text-align: center;
+  padding: 18px;
+  font-size: 11px;
+  color: #c5b8bc;
+}
+
+/* ==================================
+   8. RESPONSIVE DESIGN
+================================== */
+
+@media (max-width: 900px) {
+
+  .nav-links {
+    gap: 14px;
+    font-size: 11px;
+  }
+
+  .hero-content {
+    gap: 25px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-content {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 650px) {
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: white;
+    flex-direction: column;
+    align-items: stretch;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    padding-top: 65px;
+  }
+
+  .hero h1 {
+    font-size: 44px;
+  }
+
+  .hero-image {
+    min-height: 300px;
+  }
+
+  .image-placeholder {
+    height: 280px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-decoration {
+    min-height: 230px;
+  }
+
+  .booking-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 35px 25px;
+    margin-top: 60px;
+    margin-bottom: 60px;
+  }
+
+  .booking-banner h2 {
+    font-size: 26px;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+
+/* ==================================
+   9. TERMIN-KALENDER
+================================== */
+
+.appointment-page {
+  min-height: 75vh;
+  padding: 75px 0;
+}
+
+.appointment-service {
+  max-width: 650px;
+  margin: 0 auto 45px;
+  padding: 25px;
+  background: white;
+  border: 1px solid #f0e5e5;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(80, 50, 60, 0.05);
+}
+
+.appointment-service h3 {
+  font-family: var(--titel);
+  font-size: 24px;
+  color: var(--rosa-dunkel);
+}
+
+.appointment-service p {
+  color: var(--text-hell);
+  font-size: 14px;
+  margin-top: 7px;
+}
+
+.calendar-section {
+  max-width: 850px;
+  margin: 35px auto;
+}
+
+.calendar-section h3 {
+  font-family: var(--titel);
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.day-button,
+.time-button {
+  border: 1px solid #ead8dd;
+  background: white;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 14px;
+  font-family: var(--schrift);
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.day-button:hover,
+.time-button:hover {
+  border-color: var(--rosa);
+  background: var(--rosa-hell);
+}
+
+.day-button.selected,
+.time-button.selected {
+  background: var(--rosa);
+  color: white;
+  border-color: var(--rosa);
+}
+
+.times-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.time-button {
+  min-width: 85px;
+  font-weight: 600;
+}
+
+.selection-summary {
+  max-width: 650px;
+  margin: 40px auto 0;
+  padding: 25px;
+  background: var(--rosa-hell);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.selection-summary p {
+  color: var(--text-hell);
+  font-size: 13px;
+}
+
+.selection-summary strong {
+  display: block;
+  margin: 10px 0 20px;
+  font-size: 17px;
+}
+
+@media (max-width: 600px) {
+  .days-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .appointment-page {
+    padding: 45px 0;
+  }
+
+  .calendar-section h3 {
+    font-size: 20px;
+  }
+}
+
+/* Buchungsformular */
+
+.booking-page,
+.confirmation-page {
+  padding: 70px 0;
+  min-height: 70vh;
+}
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 35px;
+  align-items: start;
+  margin-top: 40px;
+}
+
+.booking-form,
+.booking-summary,
+.confirmation-card {
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(80, 50, 50, 0.07);
+}
+
+.booking-form h3,
+.booking-summary h3 {
+  margin-top: 0;
+  margin-bottom: 25px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #e5d8d5;
+  border-radius: 9px;
+  font: inherit;
+  background: #fffdfc;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--rosa);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-group small,
+.required-hint {
+  color: #777;
+  font-size: 0.85rem;
+}
+
+.privacy-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 20px 0;
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+
+.privacy-row input {
+  margin-top: 5px;
+  accent-color: var(--rosa);
+}
+
+.form-error {
+  color: #a32626;
+  background: #fff0f0;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 15px 0;
+}
+
+.field-invalid {
+  border-color: #c62828 !important;
+  background: #fff8f8 !important;
+}
+
+.booking-summary {
+  background: var(--beige);
+}
+
+.booking-summary p {
+  padding: 12px 0;
+  border-bottom: 1px solid #e5d8d5;
+  line-height: 1.5;
+}
+
+.booking-summary strong {
+  color: #654b4b;
+}
+
+.booking-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Buchungsbestätigung */
+
+.confirmation-card {
+  max-width: 650px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.success-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7f5e9;
+  color: #347b42;
+  font-size: 2rem;
+}
+
+#confirmationDetails {
+  margin: 30px 0;
+  padding: 20px;
+  background: var(--beige);
+  border-radius: 12px;
+  text-align: left;
+}
+
+#confirmationDetails p {
+  margin: 12px 0;
+}
+
+.confirmation-address {
+  margin: 25px 0;
+  padding: 20px;
+  border: 1px solid #eadbd7;
+  border-radius: 12px;
+}
+
+.confirmation-address h3 {
+  margin-top: 0;
+}
+
+@media (max-width: 750px) {
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .booking-form,
+  .booking-summary,
+  .confirmation-card {
+    padding: 23px;
+  }
+}
+
+
+/* Termin stornieren */
+
+.cancellation-page {
+  padding: 70px 0;
+  min-height: 70vh;
+}
+
+.cancellation-form {
+  max-width: 520px;
+  margin: 35px auto 0;
+  padding: 35px;
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(80, 50, 50, 0.07);
+}
+
+.cancellation-form .form-group {
+  margin-bottom: 22px;
+}
+
+.cancellation-form .primary-button {
+  width: 100%;
+}
+
+.success-message {
+  color: #276738;
+  background: #eaf6ed;
+  border: 1px solid #c8e7ce;
+  padding: 13px;
+  border-radius: 8px;
+}
+
+.cancellation-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .cancellation-form {
+    padding: 23px;
+  }
+}
+
+
+/* Datenschutz und Impressum */
+
+.legal-page {
+  padding: 70px 0;
+  min-height: 70vh;
+}
+
+.legal-page h1 {
+  margin: 15px 0 40px;
+  font-family: 'Playfair Display', serif;
+}
+
+.legal-page section {
+  margin-bottom: 30px;
+  max-width: 850px;
+}
+
+.legal-page section h2 {
+  margin-bottom: 12px;
+}
+
+.legal-page section p,
+.legal-page li {
+  line-height: 1.8;
+  color: #665b59;
+}
+
+.legal-page ul {
+  padding-left: 25px;
+}
+
+.legal-placeholder {
+  margin-top: 40px;
+  padding: 18px;
+  background: #fff3e8;
+  border-radius: 10px;
+  color: #795a43;
+  line-height: 1.6;
+}

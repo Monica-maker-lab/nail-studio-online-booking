@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termin stornieren | Monicas Nagelstudio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="stornieren.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <nav class="navigation container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">M</span>
+        <span>Monicas <small>NAGELSTUDIO</small></span>
+      </a>
+      <a href="index.html" class="text-link">← Zur Startseite</a>
+    </nav>
+  </header>
+
+  <main class="cancellation-page">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">TERMINVERWALTUNG</span>
+        <h2>Termin <span>stornieren</span></h2>
+        <p>Geben Sie Ihren Buchungscode und Ihre E-Mail-Adresse ein.</p>
+      </div>
+
+      <form id="cancellationForm" class="cancellation-form">
+        <div class="form-group">
+          <label for="code">Buchungscode *</label>
+          <input
+            id="code"
+            name="code"
+            type="text"
+            maxlength="6"
+            minlength="6"
+            pattern="[A-Za-z0-9]{6}"
+            placeholder="z. B. K4NFHD"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-Mail-Adresse *</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="Ihre E-Mail-Adresse"
+            required
+          >
+        </div>
+
+        <p id="cancellationMessage" class="form-error" role="alert" hidden></p>
+
+        <button id="cancelButton" class="primary-button" type="submit">
+          Termin stornieren
+        </button>
+
+        <p class="required-hint">* Pflichtfelder</p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="copyright">
+      © 2026 Monicas Nagelstudio. Alle Rechte vorbehalten.
+    </div>
+  </footer>
+</body>
+</html>
