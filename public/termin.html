@@ -43,9 +43,18 @@
 
       <section class="calendar-section">
         <h3>1. Verfügbaren Tag auswählen</h3>
-        <div id="daysContainer" class="days-grid">
+        <div class="calendar-toolbar">
+          <button id="prevMonth" type="button" aria-label="Vorheriger Monat">‹</button>
+          <strong id="monthLabel" aria-live="polite">Monat wird geladen</strong>
+          <button id="nextMonth" type="button" aria-label="Nächster Monat">›</button>
+        </div>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+        </div>
+        <div id="daysContainer" class="days-grid calendar-days">
           <p>Verfügbare Tage werden geladen ...</p>
         </div>
+        <p class="calendar-legend"><span></span> Verfügbare Tage</p>
       </section>
 
       <section class="calendar-section">
@@ -70,7 +79,7 @@
 
   <footer class="footer">
     <div class="copyright">
-      © 2026 Monicas Nagelstudio. Alle Rechte vorbehalten.
+      © 2026 Monicas Nagelstudio
     </div>
   </footer>
 

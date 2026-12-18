@@ -14,6 +14,12 @@ const serviceId = Number(params.get('serviceId'));
 let selectedStart = null;
 let selectedDay = null;
 let selectedService = null;
+let availableDays = [];
+let visibleMonth = new Date();
+visibleMonth.setDate(1);
+const monthLabel = document.getElementById("monthLabel");
+const prevMonth = document.getElementById("prevMonth");
+const nextMonth = document.getElementById("nextMonth");
 
 // Afficher une erreur
 function showError(message) {
@@ -64,7 +70,10 @@ async function loadAvailability() {
 
     serviceInfo.append(title, details);
 
-    displayDays(data.days);
+    availableDays = data.days;
+  const firstAvailable = availableDays[0]?.date;
+  if (firstAvailable) { visibleMonth = new Date(`${firstAvailable}T12:00:00`); visibleMonth.setDate(1); }
+  displayCalendar();
 
   } catch (error) {
     showError(error.message);
@@ -72,39 +81,45 @@ async function loadAvailability() {
   }
 }
 
-// Afficher les jours disponibles
-function displayDays(days) {
+// Kalender als Monatsansicht statt endloser Datums-Liste
+function displayCalendar() {
   daysContainer.innerHTML = '';
-
-  if (days.length === 0) {
-    daysContainer.textContent = 'Zurzeit sind keine Termine verfügbar.';
-    return;
+  monthLabel.textContent = visibleMonth.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+  const monthKeys = availableDays.map(item => item.date.slice(0, 7)).sort();
+  const currentKey = `${visibleMonth.getFullYear()}-${String(visibleMonth.getMonth() + 1).padStart(2, '0')}`;
+  prevMonth.disabled = monthKeys.length === 0 || currentKey <= monthKeys[0];
+  nextMonth.disabled = monthKeys.length === 0 || currentKey >= monthKeys[monthKeys.length - 1];
+  const year = visibleMonth.getFullYear();
+  const month = visibleMonth.getMonth();
+  const firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  for (let i = 0; i < firstWeekday; i++) {
+    const blank = document.createElement('span'); blank.className = 'calendar-empty'; daysContainer.appendChild(blank);
   }
-
-  days.forEach(day => {
+  for (let number = 1; number <= daysInMonth; number++) {
+    const date = `${year}-${String(month + 1).padStart(2, '0')}-${String(number).padStart(2, '0')}`;
+    const day = availableDays.find(item => item.date === date);
     const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'day-button';
-    button.textContent = formatDate(day.date);
-
-    button.addEventListener('click', () => {
-      selectedDay = day;
-      selectedStart = null;
-
-      selectionSummary.hidden = true;
-
-      document.querySelectorAll('.day-button').forEach(item => {
-        item.classList.remove('selected');
+    button.type = 'button'; button.className = 'day-button calendar-day'; button.textContent = number;
+    if (!day) { button.disabled = true; button.classList.add('unavailable'); }
+    else { button.classList.add('available'); button.setAttribute('aria-label', formatDate(date));
+      button.addEventListener('click', () => {
+        selectedDay = day; selectedStart = null; selectionSummary.hidden = true;
+        document.querySelectorAll('.day-button').forEach(item => item.classList.remove('selected'));
+        button.classList.add('selected'); displayTimes(day.times);
       });
-
-      button.classList.add('selected');
-
-      displayTimes(day.times);
-    });
-
+    }
     daysContainer.appendChild(button);
-  });
+  }
+  timesContainer.innerHTML = '<p>Bitte wählen Sie zuerst einen verfügbaren Tag.</p>';
 }
+
+prevMonth.addEventListener('click', () => {
+  if (!prevMonth.disabled) { visibleMonth.setMonth(visibleMonth.getMonth() - 1); displayCalendar(); }
+});
+nextMonth.addEventListener('click', () => {
+  if (!nextMonth.disabled) { visibleMonth.setMonth(visibleMonth.getMonth() + 1); displayCalendar(); }
+});
 
 // Afficher les heures disponibles du jour choisi
 function displayTimes(times) {

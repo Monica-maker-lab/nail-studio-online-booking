@@ -26,7 +26,7 @@ async function loadServices() {
 
       const image = document.createElement('div');
       image.className = 'service-image';
-      image.textContent = '✿';
+      image.innerHTML = '<span class="service-mark" aria-hidden="true">M</span><span class="service-image-label">Nail care</span>'; 
 
       const content = document.createElement('div');
       content.className = 'service-content';
