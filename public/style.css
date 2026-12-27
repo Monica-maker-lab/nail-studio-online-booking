@@ -1462,3 +1462,98 @@ a {
 .calendar-legend { max-width: 520px; margin: 15px auto 0; color: var(--text-hell); font-size: 12px; }
 .calendar-legend span { display:inline-block; width:7px; height:7px; margin-right:7px; border-radius:50%; background:var(--rosa); }
 @media(max-width:600px) { .footer-content { gap:28px; } .faq-list details { padding:15px 16px; } }
+
+
+
+/* Login & Register Pages */
+
+.form-page {
+  min-height: calc(100vh - 82px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 70px 20px;
+  background: var(--creme);
+}
+
+.form-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px;
+  background: var(--weiss);
+  border: 1px solid #f0e5e5;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(80, 50, 60, 0.07);
+}
+
+.form-card h1 {
+  font-family: var(--titel);
+  font-size: 34px;
+  font-weight: 500;
+  color: var(--rosa-dunkel);
+  margin-bottom: 12px;
+}
+
+.form-card > p {
+  color: var(--text-hell);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.form-card label {
+  font-family: var(--schrift);
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 8px;
+}
+
+.form-card input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #e5d8d5;
+  border-radius: 9px;
+  font: inherit;
+  background: #fffdfc;
+}
+
+.form-card input:focus {
+  outline: none;
+  border-color: var(--rosa);
+}
+
+.form-card .btn-primary {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.form-card a {
+  color: var(--rosa-dunkel);
+  font-weight: 600;
+}
+
+.form-card a:hover {
+  text-decoration: underline;
+}
+
+#loginMessage {
+  color: var(--rosa-dunkel);
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+  .form-card {
+    padding: 23px;
+  }
+
+  .form-card h1 {
+    font-size: 28px;
+  }
+}

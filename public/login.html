@@ -9,34 +9,58 @@
 </head>
 <body>
 
-  <header class="site-header">
-    <a href="index.html" class="logo">Monicas Nagelstudio</a>
-    <nav>
-      <a href="index.html">Startseite</a>
-      <a href="registrieren.html">Registrieren</a>
-    </nav>
+  <header class="header">
+    <div class="container navigation">
+      <a href="index.html" class="logo">Monicas Nagelstudio</a>
+
+      <div class="nav-links">
+        <a href="index.html">Startseite</a>
+        <a href="registrieren.html">Registrieren</a>
+        <a href="index.html#leistungen" class="nav-button">Termin buchen</a>
+      </div>
+    </div>
   </header>
 
   <main class="form-page">
     <section class="form-card">
       <h1>Anmelden</h1>
-      <p>Melden Sie sich mit Ihrem Kundenkonto an.</p>
+
+      <p>
+        Melden Sie sich an, um auf Ihr persönliches Konto
+        oder die Studioverwaltung zuzugreifen.
+      </p>
 
       <form id="loginForm">
-        <label for="email">E-Mail-Adresse</label>
-        <input type="email" id="email" name="email" required>
+        <div class="form-group">
+          <label for="email">E-Mail-Adresse</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            required
+          >
+        </div>
 
-        <label for="password">Passwort</label>
-        <input type="password" id="password" name="password" required>
+        <div class="form-group">
+          <label for="password">Passwort</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autocomplete="current-password"
+            required
+          >
+        </div>
 
-        <button type="submit" class="btn-primary">
+        <button type="submit" class="primary-button">
           Anmelden
         </button>
       </form>
 
       <p id="loginMessage" role="status"></p>
 
-      <p>
+      <p class="register-link">
         Noch kein Konto?
         <a href="registrieren.html">Jetzt registrieren</a>
       </p>
@@ -46,3 +70,5 @@
   <script src="login.js"></script>
 </body>
 </html>
+```
+

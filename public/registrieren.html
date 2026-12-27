@@ -9,13 +9,17 @@
 </head>
 <body>
 
-  <header class="site-header">
+  <header class="header">
+  <div class="container navigation">
     <a href="index.html" class="logo">Monicas Nagelstudio</a>
-    <nav>
+
+    <div class="nav-links">
       <a href="index.html">Startseite</a>
       <a href="login.html">Anmelden</a>
-    </nav>
-  </header>
+      <a href="index.html#leistungen" class="nav-button">Termin buchen</a>
+    </div>
+  </div>
+</header>
 
   <main class="form-page">
     <section class="form-card">
@@ -42,7 +46,7 @@
         <input type="password" id="password" name="password"
                minlength="8" required>
 
-        <button type="submit" class="btn-primary">
+        <button type="submit" class="primary-button">
           Konto erstellen
         </button>
       </form>

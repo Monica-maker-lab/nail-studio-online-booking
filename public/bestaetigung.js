@@ -57,7 +57,7 @@ if (!savedData) {
     addressTitle.textContent = 'Adresse des Studios';
 
     const addressText = document.createElement('p');
-    addressText.textContent = booking.address;
+    addressText.textContent = 'Vennfelder Straße 10, 47805 Krefeld';
 
     addressBox.append(addressTitle, addressText);
 

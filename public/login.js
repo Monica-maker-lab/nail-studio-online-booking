@@ -1,26 +1,40 @@
 
+
 const form = document.getElementById('loginForm');
 const message = document.getElementById('loginMessage');
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
-  const data = {
-    email: form.email.value.trim(),
-    password: form.password.value
-  };
+  const email = form.email.value.trim();
+  const password = form.password.value;
+
+  message.textContent = 'Anmeldung läuft...';
 
   try {
-    const response = await fetch('/api/auth/login', {
+    // Zuerst prüfen, ob es sich um den Administrator handelt.
+    const adminResponse = await fetch('/api/admin/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
+      body: JSON.stringify({ email, password })
     });
 
-    const result = await response.json();
+    if (adminResponse.ok) {
+      window.location.href = 'admin.html';
+      return;
+    }
 
-    if (!response.ok) {
-      message.textContent = result.message;
+    // Andernfalls als Kundenkonto anmelden.
+    const customerResponse = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
+
+    const result = await customerResponse.json();
+
+    if (!customerResponse.ok) {
+      message.textContent = result.message || 'E-Mail oder Passwort falsch.';
       return;
     }
 
@@ -28,7 +42,7 @@ form.addEventListener('submit', async (event) => {
 
     setTimeout(() => {
       window.location.href = 'meine-termine.html';
-    }, 1000);
+    }, 700);
 
   } catch (error) {
     message.textContent = 'Verbindung zum Server fehlgeschlagen.';

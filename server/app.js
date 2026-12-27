@@ -3,6 +3,7 @@ const express = require('express');
 const session = require('express-session');
 const pool = require('./db');
 const msg = require('./messages');
+const path = require('path');
 
 const app = express();
 
@@ -20,7 +21,7 @@ app.use(session({
   }
 }));
 
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, '..', 'public')));
 
 app.get('/api/health', async (req, res) => {
   try {
