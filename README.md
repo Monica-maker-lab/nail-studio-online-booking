@@ -1,4 +1,4 @@
-﻿# Monicas Nagelstudio – Online-Terminbuchung
+# Monicas Nagelstudio – Online-Terminbuchung
 
 ## 1. Projektbeschreibung
 
@@ -56,7 +56,7 @@ Das Projekt wurde im Rahmen des Moduls Webengineering an der Hochschule Niederrh
 ## 4. Projektstruktur
 
 ```text
-nagelstudio-praktikum3/
+nail-studio-online-booking/
 │
 ├── db/
 │   ├── 01_schema.sql
@@ -111,8 +111,8 @@ Für die lokale Installation werden benötigt:
 ### Schritt 1: Repository herunterladen
 
 ```bash
-git clone https://git.ide3.de/motel001/nagelstudio-praktikum3.git
-cd nagelstudio-praktikum3
+git clone https://github.com/Monica-maker-lab/nail-studio-online-booking.git
+cd nail-studio-online-booking
 ```
 
 ### Schritt 2: Abhängigkeiten installieren
